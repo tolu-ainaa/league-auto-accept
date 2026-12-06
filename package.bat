@@ -17,11 +17,11 @@ if exist "dist\League Auto Accept" rmdir /s /q "dist\League Auto Accept"
 
 "%JDK_BIN%jpackage.exe" --type app-image --name "League Auto Accept" ^
   --input build --main-jar LeagueAutoAccept.jar --main-class autoaccept.App ^
-  --icon assets\icon.ico --dest dist --app-version 1.0.0 --vendor "Tolu" ^
+  --icon assets\icon.ico --dest dist --app-version 1.0.1 --vendor "Tolu" ^
   --add-modules java.base,java.desktop,java.net.http,jdk.charsets,jdk.crypto.ec,jdk.crypto.mscapi ^
   --java-options "-Xmx128m" || exit /b 1
 
 "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" /Q installer.iss || exit /b 1
 
 echo.
-echo Done: dist\LeagueAutoAccept-Setup-1.0.0.exe
+echo Done: dist\LeagueAutoAccept-Setup-1.0.1.exe

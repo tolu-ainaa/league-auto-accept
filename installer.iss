@@ -3,14 +3,14 @@
 
 [Setup]
 AppName=League Auto Accept
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=Tolu
 DefaultDirName={autopf}\League Auto Accept
 DefaultGroupName=League Auto Accept
 PrivilegesRequired=lowest
 UninstallDisplayIcon={app}\League Auto Accept.exe
 OutputDir=dist
-OutputBaseFilename=LeagueAutoAccept-Setup-1.0.0
+OutputBaseFilename=LeagueAutoAccept-Setup-1.0.1
 SetupIconFile=assets\icon.ico
 Compression=lzma2/max
 SolidCompression=yes
