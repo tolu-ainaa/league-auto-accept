@@ -164,11 +164,11 @@ public class App {
         title.setFont(withTracking(new Font("Georgia", Font.BOLD, 12), 0.28f));
         title.setForeground(GOLD);
 
-        JLabel minimize = titleButton("—");
+        JComponent minimize = titleButton(false);
         minimize.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) { frame.setState(Frame.ICONIFIED); }
         });
-        JLabel close = titleButton("✕");
+        JComponent close = titleButton(true);
         close.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) { hideToTray(); }
         });
@@ -264,16 +264,36 @@ public class App {
         if (trayToggle != null) trayToggle.setState(on);
     }
 
-    private JLabel titleButton(String glyph) {
-        JLabel label = new JLabel(glyph);
-        label.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        label.setForeground(TEXT_MUTED);
-        label.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        label.addMouseListener(new MouseAdapter() {
-            @Override public void mouseEntered(MouseEvent e) { label.setForeground(GOLD_PALE); }
-            @Override public void mouseExited(MouseEvent e) { label.setForeground(TEXT_MUTED); }
+    /**
+     * Title-bar button whose icon is drawn with lines rather than a font glyph,
+     * so it renders the same regardless of which fonts are installed.
+     */
+    private static JComponent titleButton(boolean close) {
+        JComponent button = new JComponent() {
+            @Override protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(getForeground());
+                g2.setStroke(new BasicStroke(1.6f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                int s = 10;
+                int x = (getWidth() - s) / 2, y = (getHeight() - s) / 2;
+                if (close) {
+                    g2.drawLine(x, y, x + s, y + s);
+                    g2.drawLine(x + s, y, x, y + s);
+                } else {
+                    g2.drawLine(x, y + s / 2, x + s, y + s / 2);
+                }
+                g2.dispose();
+            }
+        };
+        button.setPreferredSize(new Dimension(18, 18));
+        button.setForeground(TEXT_MUTED);
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        button.addMouseListener(new MouseAdapter() {
+            @Override public void mouseEntered(MouseEvent e) { button.setForeground(GOLD_PALE); button.repaint(); }
+            @Override public void mouseExited(MouseEvent e) { button.setForeground(TEXT_MUTED); button.repaint(); }
         });
-        return label;
+        return button;
     }
 
     private static BufferedImage buildIcon() {
